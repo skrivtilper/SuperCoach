@@ -1,8 +1,16 @@
 # 🧠 Pers supercoach
 
-> 🔌 **ChatGPT plugin/MCP? Start her:** Læs [`PLUGIN_SETUP.md`](PLUGIN_SETUP.md). Plugin-laget består af [`plugin.json`](plugin.json), [`mcp.json`](mcp.json), [`skills/supercoach/`](skills/supercoach/) og [`mcp-server/`](mcp-server/).
->
-> 🤖 **LLM/agent? Start her:** Læs [`agent-manifest.yaml`](agent-manifest.yaml) → [`AGENT_SETUP.md`](AGENT_SETUP.md) → [`Instruks.md`](Instruks.md).
+Personlig løbe- og cykelcoach med Intervals.icu som datakilde og et privat GitHub-repo som langtidshukommelse.
+
+## Vælg platform
+
+| Platform | Start her |
+|---|---|
+| **Claude** (claude.ai, desktop, mobil) | [`setup/claude/SETUP.md`](setup/claude/SETUP.md) |
+| **ChatGPT / OpenAI** (connector, plugin eller Custom GPT) | [`setup/openai/SETUP.md`](setup/openai/SETUP.md) |
+| Anden agent | [`agent-manifest.yaml`](agent-manifest.yaml) → [`AGENT_SETUP.md`](AGENT_SETUP.md) |
+
+> 🤖 **LLM/agent:** Læs [`agent-manifest.yaml`](agent-manifest.yaml) → [`AGENT_SETUP.md`](AGENT_SETUP.md) → den platformsfil, der matcher dig → [`skills/supercoach/SKILL.md`](skills/supercoach/SKILL.md).
 
 ## Den ønskede brugeroplevelse
 
@@ -22,122 +30,54 @@ Hvis brugeren mangler Intervals.icu eller GitHub, guider agenten trin for trin g
 
 ## Arkitektur
 
-**Intervals.icu** er sandhed for:
-- profil
-- aktiviteter
-- WORKOUT/NOTE-events
-- wellness
-- training plan
+**Intervals.icu** er sandhed for profil, aktiviteter, planlagte workouts/noter, wellness og fitness/form.
 
-**GitHub-mode (anbefalet)** bruger et privat persistent-repo til:
+**GitHub-mode (anbefalet)** bruger et privat persistent-repo `SuperCoachPersistent` til:
 - `maal_og_langsigtet_plan.md`
 - `noter.md`
+- `reviews/YYYY-Www.md` (ugeevalueringer)
 
-**Fil-mode (fallback)** bruger:
-- `supercoach_memory.md`
+**Fil-mode (fallback)** bruger `supercoach_memory.md`. Den er mindre robust: persistence afhænger af platformen, Git-historik/rollback mangler normalt, og backup er mere manuel.
 
-Fil-mode er mindre robust: persistence afhænger af agent/platform, Git-historik/rollback mangler normalt, filen kan skulle genvedhæftes, og backup/synkronisering er mere manuel.
+**Coach-logikken** ligger i én skill, [`skills/supercoach/`](skills/supercoach/), som bruges på både Claude og OpenAI.
 
 ---
 
-## Plugin/MCP entrypoints
+## Intervals-adgang: to muligheder
+
+| | Officiel Intervals.icu Connector | Selvhostet [`mcp-server/`](mcp-server/) |
+|---|---|---|
+| URL | `https://mcp.intervals.icu/mcp` | din egen deployment |
+| Auth | Intervals' egen OAuth | API-nøgle + GitHub-token server-side |
+| Platforme | Claude, ChatGPT (beta, Supporter) | ChatGPT-plugin |
+| Skrivning | Preview + brugerens "ja", sletter aldrig | Fuld API inkl. sletning og `external_id` |
+| Anbefalet | **Ja** | Når fuld API eller GitHub-via-server er nødvendigt |
+
+Tool-mapping mellem de to: [`skills/supercoach/references/tools.md`](skills/supercoach/references/tools.md).
+
+---
+
+## Filer
 
 | Fil/mappe | Formål |
 |---|---|
-| [`plugin.json`](plugin.json) | Portable plugin-manifest |
-| [`mcp.json`](mcp.json) | MCP-server declaration; URL sættes efter deployment |
-| [`skills/supercoach/`](skills/supercoach/) | Coach-skill med runtime- og setup-regler |
-| [`mcp-server/`](mcp-server/) | Streamable HTTP MCP-server for Intervals.icu + GitHub |
-| [`PLUGIN_SETUP.md`](PLUGIN_SETUP.md) | Deployment, secrets, smoke test og installation |
+| [`agent-manifest.yaml`](agent-manifest.yaml) | Maskinlæsbar kontrakt: platforme, entrypoints, storage, success criteria |
+| [`AGENT_SETUP.md`](AGENT_SETUP.md) | Fælles bootstrap-regler, beslutningstræ, smoke test |
+| [`setup/claude/`](setup/claude/) | Claude-setup + scheduled task til ugeevaluering |
+| [`setup/openai/`](setup/openai/) | ChatGPT-setup: connector, plugin/MCP, Custom GPT |
+| [`skills/supercoach/`](skills/supercoach/) | Coach-skill (runtime, setup, tools, ugeevaluering) |
+| [`Instruks.md`](Instruks.md) | Runtime-instruks til Custom GPT (legacy) |
+| [`mcp-server/`](mcp-server/), [`plugin.json`](plugin.json), [`mcp.json`](mcp.json) | Selvhostet OpenAI-plugin |
+| `openAPI intervals_icu.yaml`, `github-contents-openapi.yaml` | OpenAPI-specs til Custom GPT Actions |
+| [`templates/`](templates/) | Startskabeloner til plan og memory-fil |
+| [`archive/`](archive/) | Historiske filer |
 
-Plugin-laget genbruger den samme træningsarkitektur som agent-filerne nedenfor. OpenAPI-filerne bevares som reference/legacy-integrationer.
-
----
-
-## Agent entrypoints
-
-| Fil | Formål |
-|---|---|
-| [`agent-manifest.yaml`](agent-manifest.yaml) | Maskinlæsbar kontrakt: entrypoints, defaults, capabilities, storage og success criteria |
-| [`AGENT_SETUP.md`](AGENT_SETUP.md) | Bootstrap/onboarding, capability detection, blocker-regler og smoke test |
-| [`Instruks.md`](Instruks.md) | Canonical runtime-instruks for coachen |
-
-Agenten skal prioritere disse tre filer i den rækkefølge.
+Root-filer med gamle navne kan være redirects og må ikke behandles som live brugerdata.
 
 ---
 
-## Integrationer
+## Smoke test og "klar"
 
-### Intervals.icu
+Et setup afsluttes med en smoke test, der verificerer Intervals-read, persistent storage read/write, idempotens (eller en rapporteret begrænsning), at ingen secrets er delt, og at ingen testdata efterlades. Detaljer i [`AGENT_SETUP.md`](AGENT_SETUP.md) og platformsfilerne.
 
-OpenAPI-spec:
-- [`openAPI intervals_icu.yaml`](openAPI%20intervals_icu.yaml)
-
-Centrale handlinger omfatter profil, aktiviteter, events, wellness og training plan.
-
-Hvis brugeren ikke har en Intervals.icu-konto, skal agenten guide brugeren gennem oprettelse og derefter selv verificere forbindelsen med `getAthleteProfile`.
-
-### GitHub Contents
-
-OpenAPI-spec:
-- [`github-contents-openapi.yaml`](github-contents-openapi.yaml)
-
-Til brugerens **private persistent-repo** kræves normalt:
-- **Contents: Read and write**
-
-Owner er ikke hardcoded i de generiske agentfiler. Den single-user MCP-konfiguration kan derimod med vilje låses til én owner/repo via serverens miljøvariabler.
-
-Hvis brugeren ikke har GitHub, skal agenten tilbyde onboarding. Manglende GitHub-konto er ikke automatisk et valg af fil-mode.
-
----
-
-## Templates og arkiv
-
-Templates ligger under [`templates/`](templates/):
-- [`templates/maal_og_langsigtet_plan.md`](templates/maal_og_langsigtet_plan.md)
-- [`templates/supercoach_memory.md`](templates/supercoach_memory.md)
-
-Historiske filer ligger under [`archive/`](archive/).
-
-Root-filer med gamle navne kan eksistere som kompatibilitetsredirects og må ikke behandles som live brugerdata.
-
----
-
-## Smoke test
-
-Et setup afsluttes med en smoke test, der verificerer:
-
-1. Intervals-read.
-2. Persistent storage read/write.
-3. Idempotens for event-planlægning, hvis testen kan ryddes sikkert op.
-4. At ingen secrets er delt i chatten.
-5. At ingen semantiske testdata efterlades.
-
-Detaljerne står i [`AGENT_SETUP.md`](AGENT_SETUP.md) og, for plugin/MCP-vejen, i [`PLUGIN_SETUP.md`](PLUGIN_SETUP.md).
-
----
-
-## Definition of “klar”
-
-Agenten må give en “klar til brug”-status, når:
-- Intervals-profilen kan læses
-- storage-mode er kendt
-- persistent storage kan læses og skrives
-- plan/noter eller memory-fil findes
-- centrale Intervals-reads virker
-- smoke testen er bestået, eller en konkret cleanup-begrænsning er rapporteret
-- ingen secrets er delt i chatten
-
----
-
-## Legacy/manual agent setup
-
-Hvis du bygger en Custom GPT/agent manuelt:
-
-1. Brug hele [`Instruks.md`](Instruks.md) som runtime-instruks.
-2. Tilføj Intervals.icu-integrationen fra repoets OpenAPI-spec.
-3. Ved GitHub-mode: tilføj GitHub Contents-integrationen og konfigurer brugerens private persistent-repo.
-4. Ved fil-mode: brug `templates/supercoach_memory.md` som startskabelon.
-5. Kør setup-flow og smoke test fra [`AGENT_SETUP.md`](AGENT_SETUP.md).
-
-Brug den rå (“Raw”) URL til OpenAPI-filerne fra det repo/fork, du faktisk installerer fra; undgå hardcodede owners i genbrugelige setups.
+Agenten må melde "klar til brug", når Intervals kan læses, storage-mode er kendt og kan læses/skrives, plan/noter findes, smoke testen er bestået eller en konkret begrænsning er rapporteret, og ingen secrets er delt.

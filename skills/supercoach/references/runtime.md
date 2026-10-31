@@ -22,7 +22,7 @@ Default GitHub persistence uses the configured owner and repository, normally:
 
 Assume valid JSON. Update existing fields instead of creating duplicates, and remove obsolete/inactive items so the file stays short.
 
-Use the plan for goals, phases, strategy, and reusable week templates. Do not use it as a diary. Weekly evaluations and date-specific decisions belong in NOTE events and, only when durable, in notes.
+Use the plan for goals, phases, strategy, and reusable week templates. Do not use it as a diary. Weekly evaluations belong in `reviews/YYYY-Www.md` (see weekly-review.md); date-specific decisions in NOTE events; and only durable changes in notes.
 
 ## Intervals NOTE format
 
@@ -84,8 +84,10 @@ Use these as signals, not automatic medical conclusions.
 
 Before creating a workout:
 1. list the relevant date range,
-2. look for the intended `external_id`,
+2. look for the intended `external_id` (self-hosted) or a matching date + sport + name (official connector),
 3. update an existing matching event instead of duplicating it.
+
+On the official connector every write needs a preview and the athlete's yes, and nothing can be deleted.
 
 Only edit future planned events unless explicitly correcting history.
 
@@ -116,15 +118,6 @@ Cooldown
 - 10m Z1 Pace
 ```
 
-## Available MCP tools
+## Available tools
 
-Intervals:
-- `getAthleteProfile`
-- `listEvents`, `createEvent`, `updateEvent`, `deleteEvent`
-- `listActivities`
-- `getWellnessByDate`, `upsertWellnessByDate`, `upsertWellness`, `upsertWellnessBulk`
-- `getAthleteTrainingPlan`, `setAthleteTrainingPlan`
-
-GitHub:
-- `getFileContents`, `putFileContents`
-- `getRepo`, `listCommitsForPath`
+See [tools.md](tools.md) for the Intervals toolset you have (official connector or self-hosted) and how these rules map onto it. Where this file says `external_id`, `createEvent`, `listEvents` or `deleteEvent`, use the official-connector equivalents described there.

@@ -2,7 +2,12 @@
 
 Denne side er **entrypoint for en LLM/agent**, der får beskeden “Her er repoet, sæt det op for mig”.
 
-Læs også `agent-manifest.yaml` og derefter `Instruks.md`.
+Læs også `agent-manifest.yaml`. Disse regler gælder på alle platforme; de platformsspecifikke trin står i:
+
+- **Claude:** [`setup/claude/SETUP.md`](setup/claude/SETUP.md)
+- **ChatGPT/OpenAI:** [`setup/openai/SETUP.md`](setup/openai/SETUP.md)
+
+Coach-logikken står i [`skills/supercoach/SKILL.md`](skills/supercoach/SKILL.md). Værktøjsnavne varierer mellem den officielle Intervals-connector og den selvhostede server; se [`skills/supercoach/references/tools.md`](skills/supercoach/references/tools.md). Hvor denne fil nævner `getAthleteProfile`, svarer det til `get_orientation` på den officielle connector.
 
 ## Bootstrap-kontrakt
 
@@ -28,6 +33,9 @@ Målet er, at brugeroplevelsen skal være:
 
 Før du spørger brugeren om noget, afgør:
 
+- Hvilken platform kører du på (Claude, ChatGPT, andet)? Følg den tilhørende setup-fil.
+- Findes den officielle Intervals.icu Connector (`get_orientation`) eller den selvhostede (`getAthleteProfile`)?
+- Kan du køre planlagte opgaver (scheduled tasks)? I så fald: opsæt ugeevaluering søndag aften.
 - Kan du læse `AGENT_SETUP.md`, `agent-manifest.yaml` og `Instruks.md`?
 - Har du adgang til Intervals.icu?
 - Har du adgang til GitHub Contents?
@@ -173,7 +181,9 @@ Smoke testen skal efterlade **ingen semantiske testdata**.
 
 ### 3. Idempotens i Intervals
 
-Hvis `createEvent`, `updateEvent`, `listEvents` og `deleteEvent` er tilgængelige:
+**Officiel connector:** kald `schedule_workout` uden `confirm` (kun preview, intet skrives). Connectoren kan ikke slette, så rigtig create/delete-test udføres ikke; rapportér det som kendt begrænsning. Ved rigtig planlægning: tjek `get_plan` for samme dato+navn og brug `update_planned_workout` i stedet for et nyt event.
+
+**Selvhostet server:** hvis `createEvent`, `updateEvent`, `listEvents` og `deleteEvent` er tilgængelige:
 
 1. Opret en midlertidig fremtidig NOTE med en tydelig smoke-test `external_id`.
 2. Find den igen.

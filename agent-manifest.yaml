@@ -2,7 +2,25 @@ name: Pers supercoach
 purpose: Personal running and cycling coach using Intervals.icu plus persistent memory.
 
 agent_entrypoint: AGENT_SETUP.md
-runtime_instructions: Instruks.md
+skill: skills/supercoach/SKILL.md
+runtime_instructions: Instruks.md   # legacy Custom GPT; the skill is canonical elsewhere
+
+platforms:
+  claude:
+    setup: setup/claude/SETUP.md
+    intervals: official_connector
+    storage: github_via_session_repo_access
+    instructions: skills/supercoach/
+    scheduled_tasks:
+      weekly_review:
+        spec: setup/claude/weekly-review-task.md
+        schedule: "Sunday evening, user timezone"
+  openai:
+    setup: setup/openai/SETUP.md
+    routes:
+      - official_connector_plus_skill   # recommended
+      - self_hosted_plugin              # setup/openai/PLUGIN_SETUP.md
+      - custom_gpt_actions              # legacy, Instruks.md + OpenAPI specs
 
 bootstrap:
   intent_examples:
@@ -28,6 +46,7 @@ storage_modes:
     live_files:
       plan: maal_og_langsigtet_plan.md
       notes: noter.md
+      weekly_reviews: "reviews/YYYY-Www.md"
   file:
     recommended: false
     activate_only_when_user_explicitly_declines_github: true
@@ -36,8 +55,17 @@ storage_modes:
 capabilities:
   intervals:
     required: true
-    spec: "openAPI intervals_icu.yaml"
-    verify_with: getAthleteProfile
+    official_connector:
+      url: https://mcp.intervals.icu/mcp
+      auth: oauth
+      verify_with: get_orientation
+      writes_require_user_confirmation: true
+      can_delete: false
+    self_hosted:
+      server: mcp-server/
+      verify_with: getAthleteProfile
+    openapi_spec: "openAPI intervals_icu.yaml"
+    tool_mapping: skills/supercoach/references/tools.md
   github_contents:
     required_when: "storage_mode == github"
     spec: github-contents-openapi.yaml
