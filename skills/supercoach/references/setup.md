@@ -11,6 +11,17 @@ Start setup immediately from the available capabilities. Do not conduct a generi
 - Ask only for a real blocker that cannot be discovered through tools.
 - Never ask the user to paste API keys, GitHub tokens, passwords, or other secrets into chat.
 
+## No Intervals.icu account or thin data
+
+If the athlete has no Intervals.icu account, guide them one step at a time (details in `AGENT_SETUP.md` in the repo root):
+
+1. Create a free account at intervals.icu.
+2. Connect their watch/apps directly in Intervals' connection settings: Garmin, COROS, Polar, Suunto, Wahoo, Amazfit, HUAWEI, Hammerhead, Zwift, MyWhoosh, Rouvy, Concept2; Oura or WHOOP for sleep/HRV. Prefer direct connections over Strava: Strava-sourced activities reach AI tools as id/date only. Import history if offered.
+3. Set or accept estimated thresholds (FTP, threshold pace, LTHR, max HR) and enable wellness sync.
+4. Connect the agent (official connector needs Intervals Supporter during beta).
+
+For existing accounts, read `coverage` from `get_orientation`: if many activities are Strava-sourced or wellness is missing, recommend direct connections once. It is advice, not a blocker.
+
 ## Required capabilities
 
 A complete setup needs:

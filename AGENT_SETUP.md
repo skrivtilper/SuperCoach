@@ -70,17 +70,33 @@ Verificér begge forbindelser og fortsæt uden unødige spørgsmål.
 
 ### Brugeren mangler Intervals.icu
 
-Guid brugeren trin for trin:
+Guid brugeren trin for trin, ét trin ad gangen, og vent på bekræftelse før næste:
 
-1. Opret Intervals.icu-konto.
-2. Færdiggør basisprofil.
-3. Forbind evt. relevante aktivitetskilder.
-4. Etablér sikker API/connector-adgang.
-5. Verificér selv med `getAthleteProfile`.
+1. **Opret konto** på [intervals.icu](https://intervals.icu) (gratis). Brugeren håndterer selv email-verifikation.
+2. **Forbind fitness-apps og ure direkte** under Intervals-indstillingerne for forbindelser. Spørg kort, hvilket ur/app brugeren bruger, og nævn kun de relevante:
+   - Ure/cykelcomputere: Garmin, COROS, Polar, Suunto, Wahoo, Amazfit, HUAWEI, Hammerhead, SIGMA, iGPSPORT.
+   - Indendørs: Zwift, MyWhoosh, Rouvy, Concept2.
+   - Søvn/HRV/wellness: Oura, WHOOP (Garmin m.fl. leverer også wellness).
+   - **Forbind kilden direkte i stedet for via Strava.** Strava-importerede aktiviteter vises kun med dato/id for AI-værktøjer (Stravas vilkår), så coachen kan ikke analysere dem.
+   - Slå import af historik til, hvis kilden tilbyder det, så coachen har en baseline.
+3. **Tærskler og zoner:** FTP (cykel), threshold pace (løb), LTHR og max HR. Kender brugeren dem ikke, er Intervals' estimater fra historikken et fint udgangspunkt.
+4. **Wellness:** anbefal at slå wellness-sync til (søvn, hvilepuls, HRV) – ugeevalueringen bruger det.
+5. **Adgang for agenten:**
+   - Officiel Intervals.icu Connector (`https://mcp.intervals.icu/mcp`, OAuth). Under beta kræver den Intervals **Supporter**.
+   - Ellers selvhostet server/Actions med API-nøgle sat server-side – aldrig i chatten.
+6. **Verificér selv** med `get_orientation` (officiel) eller `getAthleteProfile` (selvhostet).
 
 Brugeren håndterer selv login, email-verifikation, MFA/2FA, captcha, samtykke, evt. betaling og secret-værdier.
 
 Manglende historik på en ny konto er ikke en fejl.
+
+### Brugeren har Intervals.icu – tjek datakilder
+
+Også for eksisterende brugere: brug `coverage` fra `get_orientation` (aktiviteter pr. kilde, andel med puls/power, `strava_fenced`) og `get_wellness`:
+
+- Kommer en væsentlig del af aktiviteterne fra Strava, eller mangler wellness: foreslå én gang at forbinde uret/appen direkte (se trin 2 ovenfor) og forklar hvorfor.
+- Lav puls- eller power-dækning: nævn det som en begrænsning for analysen.
+- Det er en anbefaling, ikke en blocker – setup kan fortsætte.
 
 ### Brugeren mangler GitHub
 

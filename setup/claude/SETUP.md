@@ -20,12 +20,15 @@ Den selvhostede [`mcp-server/`](../../mcp-server/) er **ikke nødvendig** på Cl
 Detektér: findes der værktøjer fra Intervals-connectoren (`get_orientation`, `get_plan`, `list_activities`, …)?
 
 - **Ja:** kald `get_orientation`. Lykkes det, er Intervals verificeret.
+- **Brugeren har ingen Intervals-konto:** følg onboarding-trinene i [`AGENT_SETUP.md`](../../AGENT_SETUP.md#brugeren-mangler-intervalsicu) – opret konto og forbind ur/fitness-apps direkte (ikke via Strava) – før connectoren tilføjes.
 - **Nej:** bed brugeren tilføje en custom connector i Claude:
   - Navn: `Intervals.icu Connector`
   - URL: `https://mcp.intervals.icu/mcp`
   - Log ind på intervals.icu og godkend (Calendar *Read* + *Update* er skriverettigheden).
   - Vælg "Always allow" for læseværktøjerne, så scheduled tasks ikke går i stå på godkendelser.
 - Under beta kræver connectoren Intervals **Supporter**. Fejler `get_status`/`get_orientation` på det, så navngiv det som blocker.
+
+Tjek derefter datakilderne via `coverage` i `get_orientation` (se [`AGENT_SETUP.md`](../../AGENT_SETUP.md#brugeren-har-intervalsicu--tjek-datakilder)) og anbefal direkte forbindelser, hvis Strava fylder meget eller wellness mangler.
 
 Kendte forhold ved den officielle connector:
 - Strava-importerede aktiviteter vises kun med dato/id (Stravas vilkår).

@@ -66,6 +66,11 @@ capabilities:
       verify_with: getAthleteProfile
     openapi_spec: "openAPI intervals_icu.yaml"
     tool_mapping: skills/supercoach/references/tools.md
+    onboarding:
+      when_missing_account: "AGENT_SETUP.md#brugeren-mangler-intervalsicu"
+      steps: [create_account, connect_devices_and_apps_directly, set_thresholds, enable_wellness_sync, connect_agent, verify]
+      prefer_direct_sources_over_strava: true   # Strava data reaches AI tools as id/date only
+      check_existing_sources_with: get_orientation.coverage
   github_contents:
     required_when: "storage_mode == github"
     spec: github-contents-openapi.yaml

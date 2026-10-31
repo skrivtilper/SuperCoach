@@ -2,6 +2,8 @@
 
 Agent-protokol for at sætte SuperCoach op i **ChatGPT**. Læs først [`../../AGENT_SETUP.md`](../../AGENT_SETUP.md) for de fælles regler.
 
+**Har brugeren ingen Intervals.icu-konto**, start med onboarding i [`AGENT_SETUP.md`](../../AGENT_SETUP.md#brugeren-mangler-intervalsicu): opret konto og forbind ur/fitness-apps direkte (ikke via Strava). For eksisterende konti: tjek datakilder som beskrevet samme sted.
+
 Der er tre veje. Vælg den første, platformen understøtter.
 
 ## A. Officiel Intervals-connector + skill (anbefalet)
