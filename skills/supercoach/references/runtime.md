@@ -87,7 +87,7 @@ Before creating a workout:
 2. look for the intended `external_id` (self-hosted) or a matching date + sport + name (official connector),
 3. update an existing matching event instead of duplicating it.
 
-On the official connector every write needs a preview and the athlete's yes, and nothing can be deleted.
+On the official connector, deletes and batches return a preview that needs the athlete's yes; single workouts and notes are described in chat and written after yes.
 
 Only edit future planned events unless explicitly correcting history.
 

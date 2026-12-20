@@ -5,6 +5,7 @@ Runs Sunday evening (scheduled task) or whenever the athlete asks how the week w
 ## 1. Collect
 
 - Orientation (zones, season).
+- Week summary (`get_week_review` on the official connector).
 - Planned events for the week and the next 7 days.
 - Activities for the week; `get_activity` for key sessions when detail matters.
 - Wellness for 14 days (baseline + this week).
@@ -34,7 +35,7 @@ Runs Sunday evening (scheduled task) or whenever the athlete asks how the week w
 
 ## 5. Calendar
 
-- Attended conversation: show previews for the proposed week and write after the athlete says yes.
+- Attended conversation: write the proposed week as one batch (`apply_calendar_changes` on the official connector): show the preview and confirm after the athlete says yes.
 - Unattended scheduled run: do **not** write to the calendar. End with: "Svar 'læg ugen ind' for at få forslaget i kalenderen."
 
 ## 6. Report
