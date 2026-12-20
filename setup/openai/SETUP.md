@@ -8,7 +8,7 @@ Der er tre veje. Vælg den første, platformen understøtter.
 
 ## A. Officiel Intervals-connector + skill (anbefalet)
 
-Intervals.icu' officielle connector er testet med ChatGPT (beta, kræver Intervals Supporter).
+Intervals.icu' officielle connector er testet med ChatGPT (kræver Intervals Supporter).
 
 1. Tilføj remote MCP-connectoren `https://mcp.intervals.icu/mcp` i ChatGPT, log ind på intervals.icu og godkend.
 2. Brug skillen [`skills/supercoach/`](../../skills/supercoach/) – `agents/openai.yaml` beskriver visningsnavn og standardprompt.
@@ -31,4 +31,4 @@ Fordel: fuld API (slet events, `external_id`, wellness-skrivning, training plan)
 
 ## Smoke test og "klar"
 
-Som i [`AGENT_SETUP.md`](../../AGENT_SETUP.md). På vej A kan idempotens kun testes som preview (connectoren kan ikke slette); rapportér det som kendt begrænsning.
+Som i [`AGENT_SETUP.md`](../../AGENT_SETUP.md). På vej A testes idempotens som preview (`schedule_workout` eller `delete_planned_event` uden `confirm`).

@@ -49,8 +49,8 @@ Hvis brugeren mangler Intervals.icu eller GitHub, guider agenten trin for trin g
 |---|---|---|
 | URL | `https://mcp.intervals.icu/mcp` | din egen deployment |
 | Auth | Intervals' egen OAuth | API-nøgle + GitHub-token server-side |
-| Platforme | Claude, ChatGPT (beta, Supporter) | ChatGPT-plugin |
-| Skrivning | Preview + brugerens "ja", sletter aldrig | Fuld API inkl. sletning og `external_id` |
+| Platforme | Claude, ChatGPT (kræver Intervals Supporter) | ChatGPT-plugin |
+| Skrivning | Kalender, sletning, batch-ændringer, wellness, sæson, bibliotek og coaching-fil; sletninger og batches kræver preview + "ja" | Fuld API inkl. sletning og `external_id` |
 | Anbefalet | **Ja** | Når fuld API eller GitHub-via-server er nødvendigt |
 
 Tool-mapping mellem de to: [`skills/supercoach/references/tools.md`](skills/supercoach/references/tools.md).

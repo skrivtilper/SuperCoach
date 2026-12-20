@@ -26,15 +26,15 @@ Detektér: findes der værktøjer fra Intervals-connectoren (`get_orientation`, 
   - URL: `https://mcp.intervals.icu/mcp`
   - Log ind på intervals.icu og godkend (Calendar *Read* + *Update* er skriverettigheden).
   - Vælg "Always allow" for læseværktøjerne, så scheduled tasks ikke går i stå på godkendelser.
-- Under beta kræver connectoren Intervals **Supporter**. Fejler `get_status`/`get_orientation` på det, så navngiv det som blocker.
+- Connectoren kræver Intervals **Supporter** (se intervals.icu/connector). Fejler `get_status`/`get_orientation` på det, så navngiv det som blocker.
 
 Tjek derefter datakilderne via `coverage` i `get_orientation` (se [`AGENT_SETUP.md`](../../AGENT_SETUP.md#brugeren-har-intervalsicu--tjek-datakilder)) og anbefal direkte forbindelser, hvis Strava fylder meget eller wellness mangler.
 
 Kendte forhold ved den officielle connector:
 - Strava-importerede aktiviteter vises kun med dato/id (Stravas vilkår).
 - Læser op til 12 måneder tilbage, 6 måneder pr. kald.
-- **Skrivninger kræver altid preview + brugerens "ja"** (`schedule_workout`, `update_planned_workout`). Den sletter aldrig noget.
-- Ingen `external_id`, ingen wellness-skrivning og ingen training-plan-tilknytning. Se tool-mapping i [`skills/supercoach/references/tools.md`](../../skills/supercoach/references/tools.md).
+- Sletninger, batch-ændringer (`apply_calendar_changes`), løb, indstillinger, coaching-fil og bibliotek kræver preview + brugerens "ja". Enkelte træninger og noter kan skrives direkte, så beskriv dem i chatten først.
+- Den kan slette planlagte events, lave mange kalenderændringer i én batch, logge wellness, sætte sygdom/ferie, ugemål og faser, og bygge træningsplaner. Se tool-mapping i [`skills/supercoach/references/tools.md`](../../skills/supercoach/references/tools.md).
 - Efter en connector-opdatering skal brugeren genforbinde for at få nye værktøjer.
 
 ### 2. GitHub-hukommelse
@@ -61,7 +61,7 @@ Vigtigt: Scheduled tasks kører uden en bruger til stede. Da Intervals-connector
 
 1. `get_orientation` + ét yderligere read (`get_plan` eller `get_wellness`).
 2. GitHub read + reversibel write (se trin 2).
-3. Idempotens: `schedule_workout` **uden** `confirm` (kun preview – skriver intet). Rigtig create/delete-test springes over, fordi connectoren ikke kan slette; rapportér det som en kendt begrænsning.
+3. Idempotens: `schedule_workout` **uden** `confirm` (kun preview – skriver intet). `delete_planned_event` uden `confirm` kan også bruges som preview-test.
 4. Ingen secrets i chatten.
 
 ### 6. Slutstatus

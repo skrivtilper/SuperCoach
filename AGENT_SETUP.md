@@ -82,7 +82,7 @@ Guid brugeren trin for trin, ét trin ad gangen, og vent på bekræftelse før n
 3. **Tærskler og zoner:** FTP (cykel), threshold pace (løb), LTHR og max HR. Kender brugeren dem ikke, er Intervals' estimater fra historikken et fint udgangspunkt.
 4. **Wellness:** anbefal at slå wellness-sync til (søvn, hvilepuls, HRV) – ugeevalueringen bruger det.
 5. **Adgang for agenten:**
-   - Officiel Intervals.icu Connector (`https://mcp.intervals.icu/mcp`, OAuth). Under beta kræver den Intervals **Supporter**.
+   - Officiel Intervals.icu Connector (`https://mcp.intervals.icu/mcp`, OAuth). Den kræver Intervals **Supporter**.
    - Ellers selvhostet server/Actions med API-nøgle sat server-side – aldrig i chatten.
 6. **Verificér selv** med `get_orientation` (officiel) eller `getAthleteProfile` (selvhostet).
 
@@ -197,7 +197,7 @@ Smoke testen skal efterlade **ingen semantiske testdata**.
 
 ### 3. Idempotens i Intervals
 
-**Officiel connector:** kald `schedule_workout` uden `confirm` (kun preview, intet skrives). Connectoren kan ikke slette, så rigtig create/delete-test udføres ikke; rapportér det som kendt begrænsning. Ved rigtig planlægning: tjek `get_plan` for samme dato+navn og brug `update_planned_workout` i stedet for et nyt event.
+**Officiel connector:** kald `schedule_workout` uden `confirm` (kun preview, intet skrives). Rigtig create/delete-test er ikke nødvendig: `delete_planned_event` og `apply_calendar_changes` uden `confirm` viser preview uden at ændre noget. Ved rigtig planlægning: tjek `get_plan` for samme dato+navn og brug `update_planned_workout` i stedet for et nyt event.
 
 **Selvhostet server:** hvis `createEvent`, `updateEvent`, `listEvents` og `deleteEvent` er tilgængelige:
 
